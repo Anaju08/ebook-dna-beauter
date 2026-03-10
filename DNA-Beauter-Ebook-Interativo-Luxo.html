@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebook Interativo — Segurança que Se Vê</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #F7F0E6;
+    --bg2:       #EFE4D2;
+    --bg3:       #E8D8C0;
+    --card:      #2A1A0E;
+    --card2:     #381F10;
+    --rose:      #B86B5A;
+    --rose-l:    #D4978A;
+    --rose-pale: #F2DDD8;
+    --dourado:   #B8903C;
+    --dourado-l: #D4AC58;
+    --dourado-p: #F5ECD8;
+    --cinza:     #8A7060;
+    --texto:     #2A1A0E;
+    --cream:     #FFFAF3;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Montserrat', sans-serif;
+    min-height:100vh; color:var(--texto);
+  }
+
+  .top-stripe {
+    height:4px;
+    background:linear-gradient(90deg, var(--rose), var(--dourado), var(--rose-l), var(--dourado-l));
+  }
+
+  /* CAPA */
+  .capa {
+    background:var(--card);
+    text-align:center; padding:60px 28px 52px;
+    position:relative; overflow:hidden;
+  }
+  .capa::before {
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(184,107,90,0.13),transparent);
+    pointer-events:none;
+  }
+  .capa-tag {
+    font-size:10px;font-weight:700;letter-spacing:6px;
+    color:var(--rose-l);text-transform:uppercase;margin-bottom:18px;
+  }
+  .capa h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(42px,9vw,72px);font-weight:900;line-height:1;color:var(--cream);
+  }
+  .capa h1 span { color:var(--rose);display:block;font-style:italic; }
+  .capa-ornament {
+    display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 16px;
+  }
+  .capa-ornament span{width:45px;height:1px;background:linear-gradient(90deg,transparent,var(--dourado));}
+  .capa-ornament span:last-child{transform:scaleX(-1);}
+  .capa-ornament em{color:var(--dourado);font-size:14px;}
+  .capa-sub {
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;font-style:italic;color:var(--rose-l);line-height:1.55;margin-bottom:10px;
+  }
+  .capa-autor {
+    font-size:11px;letter-spacing:4px;font-weight:600;
+    color:var(--dourado);text-transform:uppercase;margin-top:18px;
+  }
+
+  /* COMO USAR */
+  .como-usar {
+    margin:24px 16px 8px;
+    background:var(--dourado-p);
+    border:1px solid rgba(184,144,60,0.3);
+    border-left:3px solid var(--dourado);
+    border-radius:14px; padding:20px 18px;
+  }
+  .como-usar-title {
+    font-family:'Playfair Display',serif;
+    font-size:17px;font-weight:700;color:var(--texto);margin-bottom:8px;
+  }
+  .como-usar-text {
+    font-family:'Cormorant Garamond',serif;
+    font-size:15px;font-style:italic;color:var(--cinza);line-height:1.65;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    display:flex;align-items:center;gap:12px;
+    padding:28px 20px 16px;
+  }
+  .section-label span {
+    font-size:9px;letter-spacing:4px;font-weight:700;
+    color:var(--dourado);text-transform:uppercase;white-space:nowrap;
+  }
+  .section-label::before,.section-label::after {
+    content:'';flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(184,144,60,0.35));
+  }
+  .section-label::after{transform:scaleX(-1);}
+
+  /* MÓDULOS */
+  .modules-list {
+    padding:0 16px 16px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+
+  .mod-card {
+    background:var(--card);
+    border-radius:18px;overflow:hidden;cursor:pointer;
+    position:relative;
+    border:1px solid rgba(184,107,90,0.12);
+    transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;
+    box-shadow:0 4px 24px rgba(42,26,14,0.12);
+  }
+  .mod-card:hover { transform:translateY(-2px); box-shadow:0 8px 36px rgba(42,26,14,0.18); }
+  .mod-card::before {
+    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--dourado);border-radius:18px 0 0 18px;opacity:.7;transition:opacity .3s;
+  }
+  .mod-card.open::before{opacity:1;}
+  .mod-card::after {
+    content:'';position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);
+  }
+
+  .mod-header {
+    padding:20px 20px 18px 22px;
+    display:flex;align-items:flex-start;gap:14px;
+  }
+  .mod-num {
+    font-family:'Playfair Display',serif;
+    font-size:40px;font-weight:900;
+    color:rgba(184,144,60,0.22);line-height:1;flex-shrink:0;min-width:50px;transition:color .3s;
+  }
+  .mod-card.open .mod-num{color:rgba(184,144,60,0.48);}
+  .mod-info{flex:1;min-width:0;}
+  .mod-tag {
+    font-size:9px;letter-spacing:3px;font-weight:700;
+    color:var(--rose);text-transform:uppercase;margin-bottom:5px;display:block;
+  }
+  .mod-title {
+    font-family:'Playfair Display',serif;
+    font-size:20px;font-weight:700;line-height:1.2;color:var(--cream);
+  }
+  .mod-arrow {
+    font-size:22px;color:var(--rose-l);flex-shrink:0;
+    margin-top:2px;transition:transform .35s ease;opacity:.7;
+  }
+  .mod-card.open .mod-arrow{transform:rotate(90deg);opacity:1;color:var(--dourado-l);}
+
+  /* BODY */
+  .mod-body {
+    max-height:0;overflow:hidden;
+    transition:max-height .55s cubic-bezier(.16,1,.3,1);
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  .mod-card.open .mod-body{max-height:3500px;}
+
+  /* CONTEÚDO */
+  .mod-content { padding:20px 20px 4px; }
+
+  .content-label {
+    font-size:9px;letter-spacing:3px;font-weight:700;
+    color:var(--dourado);text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .content-intro {
+    font-family:'Cormorant Garamond',serif;
+    font-size:16px;line-height:1.75;color:rgba(255,250,243,0.85);margin-bottom:16px;
+  }
+  .content-destaque {
+    border-left:2px solid var(--rose);
+    padding:12px 16px;margin:16px 0;
+    background:rgba(184,107,90,0.08);border-radius:0 10px 10px 0;
+  }
+  .content-destaque p {
+    font-family:'Cormorant Garamond',serif;
+    font-size:17px;font-style:italic;color:var(--rose-l);line-height:1.6;
+  }
+  .content-pontos {list-style:none;margin-bottom:16px;}
+  .content-pontos li {
+    display:flex;gap:10px;align-items:baseline;
+    font-family:'Cormorant Garamond',serif;font-size:15px;
+    color:rgba(255,250,243,0.82);line-height:1.5;
+    padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+  .content-pontos li:last-child{border-bottom:none;}
+  .content-pontos li .d{color:var(--rose);flex-shrink:0;}
+
+  /* DIAGNÓSTICO */
+  .diag-wrap {
+    background:rgba(184,107,90,0.07);
+    border:1px solid rgba(184,107,90,0.18);
+    border-radius:12px;padding:14px 16px;margin-bottom:14px;
+  }
+  .diag-title {
+    font-size:9px;letter-spacing:3px;font-weight:700;
+    color:var(--rose);text-transform:uppercase;margin-bottom:12px;
+  }
+  .diag-item {
+    display:flex;align-items:center;gap:12px;
+    padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+    cursor:pointer;transition:background .2s;border-radius:6px;
+    padding-left:4px;
+  }
+  .diag-item:last-child{border-bottom:none;}
+  .diag-cb {
+    width:20px;height:20px;border-radius:5px;
+    border:1.5px solid rgba(184,107,90,0.45);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .22s;background:transparent;
+  }
+  .diag-item.checked .diag-cb{background:var(--rose);border-color:var(--rose);}
+  .diag-item.checked .diag-cb::after{content:'✓';font-size:11px;color:white;font-weight:700;}
+  .diag-t{font-size:13px;color:rgba(255,250,243,0.82);line-height:1.4;}
+  .diag-item.checked .diag-t{color:rgba(255,250,243,0.35);text-decoration:line-through;}
+
+  /* EXERCÍCIO */
+  .ex-block {
+    margin:0 0 20px;
+    background:linear-gradient(135deg,rgba(184,144,60,0.1),rgba(184,144,60,0.04));
+    border:1px solid rgba(184,144,60,0.24);
+    border-top:2px solid var(--dourado);
+    border-radius:12px;padding:16px 18px;
+  }
+  .ex-tag{font-size:9px;letter-spacing:3px;font-weight:700;color:var(--dourado);text-transform:uppercase;margin-bottom:8px;display:block;}
+  .ex-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--cream);margin-bottom:10px;}
+  .ex-item{display:flex;gap:10px;margin-bottom:7px;font-size:12px;color:rgba(255,250,243,0.75);line-height:1.45;}
+  .ex-item .mk{color:var(--dourado);font-weight:700;flex-shrink:0;}
+  .ex-note{font-size:11px;font-style:italic;color:var(--cinza);margin-top:10px;padding-top:10px;border-top:1px solid rgba(184,144,60,0.15);}
+  .ex-quote{display:block;background:rgba(184,107,90,0.1);border:1px solid rgba(184,107,90,0.2);border-radius:8px;padding:10px 14px;margin-top:10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--rose-l);line-height:1.5;}
+
+  /* FOOTER */
+  .footer {
+    background:var(--card);text-align:center;
+    padding:40px 24px 56px;margin-top:40px;position:relative;overflow:hidden;
+  }
+  .footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--dourado),transparent);}
+  .footer-ornament{color:var(--dourado);font-size:18px;margin-bottom:14px;}
+  .footer-name{font-family:'Playfair Display',serif;font-size:30px;font-style:italic;color:var(--dourado-l);}
+  .footer-tag{font-size:10px;letter-spacing:4px;color:var(--rose-l);text-transform:uppercase;margin-top:10px;}
+
+  /* ENTRADA */
+  .mod-card{opacity:0;transform:translateY(18px);}
+  .mod-card.vis{opacity:1;transform:translateY(0);transition:opacity .45s ease,transform .45s ease;}
+</style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<div class="capa">
+  <div class="capa-tag">Ebook Interativo · DNA Beauter</div>
+  <h1>Segurança<span>que Se Vê</span></h1>
+  <div class="capa-ornament"><span></span><em>✦</em><span></span></div>
+  <div class="capa-sub">O verdadeiro posicionamento<br>que faz clientes confiarem em você</div>
+  <div class="capa-autor">Por Angela Moraes</div>
+</div>
+
+<div class="como-usar">
+  <div class="como-usar-title">Como usar este ebook</div>
+  <div class="como-usar-text">Toque em cada módulo para expandir o conteúdo. Use as caixas de diagnóstico para marcar o que você se identifica. Leia com calma e aplique cada exercício antes de avançar para o próximo módulo. Este é seu guia de transformação.</div>
+</div>
+
+<div class="section-label"><span>Os 12 Módulos</span></div>
+<div class="modules-list" id="modulesList"></div>
+
+<div class="footer">
+  <div class="footer-ornament">✦</div>
+  <div class="footer-name">Angela Moraes</div>
+  <div class="footer-tag">Profissional Disputada · Seja original. Seja requisitada. Seja você.</div>
+</div>
+
+<script>
+const mods = [
+  {
+    num:"01", tag:"Módulo 01 · Mentalidade",
+    title:"Despertando o DNA Beauter",
+    intro:"Antes de qualquer técnica, existe uma decisão. A decisão de ser uma profissional que constrói, não que improvisa. Este módulo é o ponto de partida para tudo.",
+    destaque:"Posicionamento não é o que você faz. É quem você decide ser — todo dia, em cada atendimento.",
+    pontos:["Existe um jogo invisível no mercado da beleza que ninguém te ensinou na escola","Profissionais cheias de agenda não têm necessariamente mais técnica — têm mais presença","A síndrome da profissional invisível acontece quando você executa mas não se posiciona","Confiança não é um sentimento. É um comportamento que você treina"],
+    diag:["Sinto que meu trabalho vale mais do que cobro","Às vezes me comparo com outras profissionais e me sinto menor","Tenho dificuldade de falar sobre meu trabalho com confiança","Sei que sou boa, mas não sei como fazer as pessoas perceberem"],
+    ex:{title:"A Profissional que Você Decide Ser",items:[{n:1,t:"Como é a profissional que você quer se tornar? (postura, atitude, reputação)"},{n:2,t:"Quais comportamentos da sua rotina atual não combinam com essa profissional?"},{n:3,t:"Quais 3 atitudes você começará a aplicar a partir de amanhã?"}]}
+  },
+  {
+    num:"02", tag:"Módulo 02 · Essência",
+    title:"Essência: A Base do DNA Beauter",
+    intro:"Copiar é o caminho mais curto para a invisibilidade. Quando você tenta ser outra pessoa, você se apaga. A sua essência — aquilo que só você tem — é o que cria conexão real com as clientes certas.",
+    destaque:"Sua assinatura profissional não está no curso que você fez. Está em quem você é quando trabalha.",
+    pontos:["Clientes não escolhem a melhor profissional técnica — escolhem aquela com quem se sentem seguras","Autenticidade não é expor sua vida. É ser consistente nos seus valores profissionais","Sua essência é visível na forma como você recebe, escuta e cuida de cada cliente","Posicionamento energético: o que sua presença comunica antes de você falar"],
+    diag:["Já copiei o estilo ou comunicação de outra profissional achando que funcionaria pra mim","Tenho dificuldade de descrever o que me diferencia das outras","Sinto que meu atendimento ainda não tem uma assinatura minha","Às vezes finjo uma postura que não é natural para parecer mais profissional"],
+    ex:{title:"Descobrindo Seu DNA Profissional",items:[{n:1,t:"O que você nunca faria com uma cliente, mesmo que todo mundo faça?"},{n:2,t:"O que você acredita que uma cliente merece sentir durante um atendimento?"},{n:3,t:"Se suas clientes te descrevessem em 3 palavras, quais você gostaria que fossem?"}]}
+  },
+  {
+    num:"03", tag:"Módulo 03 · Prática",
+    title:"Você Fez o Curso… E Agora?",
+    intro:"O maior erro após se formar é esperar estar pronta para começar. Você nunca vai se sentir 100% — e é exatamente na prática que a confiança nasce.",
+    destaque:"Portfólio não exige clientes. Exige atitude. Comece com quem você tem.",
+    pontos:["O medo de não ser boa o suficiente é o que mantém agendas vazias","Praticar com modelos conhecidas reduz o medo e constrói repertório real","Fotos de qualidade com boa luz valem mais do que quantidade de posts","Autoridade não vem com o tempo — vem com a consistência de mostrar o que você sabe"],
+    diag:["Me formei mas ainda não comecei a atender com medo de errar","Tenho poucas ou nenhuma foto de portfólio","Sinto vergonha de cobrar porque ainda me considero iniciante","Já recusei praticar por achar que não estava pronta"],
+    ex:{title:"Plano dos Primeiros 10 Atendimentos",items:[{n:1,t:"Liste 10 pessoas próximas que poderiam ser suas primeiras modelos"},{d:true,t:"Semana 1 → 2 modelos · Semana 2 → 3 · Semana 3 → 5"}],note:"Objetivo: ganhar segurança e portfólio."}
+  },
+  {
+    num:"04", tag:"Módulo 04 · Captação",
+    title:"Como Conquistar as Primeiras Clientes",
+    intro:"Clientes não caem do céu. E também não vêm só do Instagram. Elas estão no seu dia a dia — esperando ser ativadas por você.",
+    destaque:"Vender não é empurrar. É deixar as pessoas saberem que você existe e que pode transformar o dia delas.",
+    pontos:["A maioria das primeiras clientes vem do círculo próximo — e isso não é fraqueza, é estratégia","Comunicação simples e direta converte mais do que posts elaborados","Indicação estratégica: como pedir sem parecer desesperada","Presença física na sua região vale mais do que mil seguidores distantes"],
+    diag:["Fico esperando as clientes me encontrarem em vez de ir ao encontro delas","Sinto dificuldade de falar sobre meu trabalho naturalmente no dia a dia","Nunca pedi indicação de forma estratégica para uma cliente satisfeita","Dependo quase que totalmente do Instagram para captar clientes"],
+    ex:{title:"Mapa de Oportunidades",items:[{d:true,t:"Academia · Igreja · Trabalho · Condomínio"},{d:true,t:"Escola dos filhos · Mercado · Salão que você frequenta"},{d:true,t:"Como falar sobre seu trabalho naturalmente em cada lugar?"}]}
+  },
+  {
+    num:"05", tag:"Módulo 05 · Redes Sociais",
+    title:"Instagram que Atrai Clientes",
+    intro:"O Instagram é uma ferramenta — e como toda ferramenta, só funciona se você souber usar. Muitas profissionais postam muito e convertem pouco. A diferença está na intenção de cada post.",
+    destaque:"Você não precisa de muitos seguidores. Precisa das seguidoras certas te vendo do jeito certo.",
+    pontos:["Perfil otimizado: bio clara, destaques organizados, foto profissional","O conteúdo de bastidores cria mais conexão do que o resultado final","Frequência consistente vale mais do que posts perfeitos eventuais","Stories são o canal mais poderoso de relacionamento — use todos os dias"],
+    diag:["Passo muito tempo no Instagram sem ter clareza se está trazendo clientes","Só posto quando tenho foto de resultado — raramente mostro processo ou bastidores","Minha bio não deixa claro o que eu faço e para quem","Me sinto forçada ou ansiosa quando preciso aparecer nos stories"],
+    ex:{title:"Auditoria do Seu Perfil",items:[{n:1,t:"Seu perfil mostra claramente o que você faz?"},{n:2,t:"Seus posts mostram resultado real?"},{n:3,t:"Existe conteúdo que mostra sua personalidade e bastidores?"}],note:"Escreva 3 tipos de conteúdo que você começará a postar esta semana."}
+  },
+  {
+    num:"06", tag:"Módulo 06 · Conversão",
+    title:"WhatsApp: A Máquina de Conversão",
+    intro:"A maioria das clientes perdidas não some por causa do preço. Some por causa da forma como a conversa foi conduzida. O WhatsApp é onde a conversão acontece — ou não acontece.",
+    destaque:"Quem conduz a conversa, conduz a cliente. Aprenda a guiar, não só a responder.",
+    pontos:["Resposta rápida mas sem ansiedade: o equilíbrio que transmite profissionalismo","Nunca envie o preço sem antes apresentar o valor do serviço","Antecipação: confirmar a consulta com lembrete caloroso reduz faltas em até 60%","Scripts humanizados: parecem naturais porque refletem quem você é"],
+    diag:["Já perdi clientes depois de enviar o preço e não entendo por quê","Sinto que às vezes fico muito ansiosa ou insistente nas respostas","Não tenho um jeito consistente de conduzir a conversa até o agendamento","Tenho dificuldade quando a cliente diz que está apenas pesquisando"],
+    ex:{title:"Simulação de Atendimento",items:[{d:true,t:"Escreva como responderia: \"Qual o valor?\""},{d:true,t:"Compare com a estratégia ensinada no módulo"}],note:"Objetivo: conduzir a conversa, não apenas responder."}
+  },
+  {
+    num:"07", tag:"Módulo 07 · Atendimento",
+    title:"Atendimento DNA Beauty",
+    intro:"O resultado técnico é a expectativa mínima. O que faz uma cliente voltar — e indicar — é como ela se sentiu durante o atendimento. Isso não se aprende em curso de técnica.",
+    destaque:"Ela vai esquecer o produto que você usou. Nunca vai esquecer como você a fez se sentir.",
+    pontos:["Escuta ativa não é ouvir — é demonstrar que você entendeu o que ela realmente quer","Olho no olho: o gesto mais simples e mais esquecido da área da beleza","Perguntar antes de executar evita retrabalho e cria confiança imediata","Pequenos detalhes — música, temperatura, cheiro — criam experiências memoráveis"],
+    diag:["Às vezes começo a executar sem ter certeza do que a cliente realmente quer","Fico distraída no celular ou em conversas durante o atendimento","Raramente peço feedback durante ou após o procedimento","Sinto que meu espaço de atendimento poderia ser mais acolhedor"],
+    ex:{title:"Escuta Ativa",items:[{n:1,t:"Olhe nos olhos da cliente enquanto ela fala"},{n:2,t:"Faça pelo menos 3 perguntas sobre o que ela deseja"},{n:3,t:"Repita o que ela disse para confirmar se entendeu"}],quote:'"Então você quer iluminar, mas sem perder naturalidade, certo?"'}
+  },
+  {
+    num:"08", tag:"Módulo 08 · Fidelização",
+    title:"Fidelização Profunda",
+    intro:"Uma cliente fiel vale muito mais do que dez clientes novas. Mas fidelização não acontece por acidente — acontece por intenção. O pós-atendimento é onde a maioria das profissionais perde pontos sem perceber.",
+    destaque:"A cliente decide se volta quando ela chega em casa — não quando ela ainda está na sua cadeira.",
+    pontos:["O pós-atendimento começa com uma mensagem simples no dia seguinte","Lembrar detalhes que a cliente contou mostra que ela importa, não só o pagamento","Clientes promotoras não são criadas com desconto — são criadas com atenção genuína","Vínculo é construído na soma de pequenos gestos consistentes ao longo do tempo"],
+    diag:["Raramente ou nunca envio mensagem após o atendimento","Não lembro de detalhes pessoais das minhas clientes entre um atendimento e outro","Nunca pedi de forma estruturada que uma cliente me indicasse","Já perdi clientes que achei que estavam satisfeitas sem entender o motivo"],
+    ex:{title:"Pós Atendimento Memorável",items:[{d:true,t:"Uma mensagem de cuidado após o procedimento"},{d:true,t:"Uma dica personalizada para manutenção"},{d:true,t:"Perguntar se ela gostou do resultado"}],note:"Objetivo: fazer a cliente se sentir lembrada."}
+  },
+  {
+    num:"09", tag:"Módulo 09 · Posicionamento",
+    title:"Escassez e Posicionamento",
+    intro:"Disponibilidade infinita comunica desespero. Quando você está sempre disponível para qualquer horário, qualquer preço e qualquer cliente, você sinaliza que seu tempo não tem valor.",
+    destaque:"Você não precisa estar sempre disponível para parecer boa. Precisa parecer disputada.",
+    pontos:["Escassez real: quando você tem poucos horários, valorize e comunique isso","Especialização cria autoridade — quanto mais específica sua oferta, mais ela é percebida como premium","Campanhas de abertura de agenda criam urgência e antecipação naturais","O posicionamento de especialista começa na forma como você fala do seu próprio trabalho"],
+    diag:["Aceito qualquer horário e qualquer cliente com medo de ficar sem atendimento","Nunca comuniquei minha agenda de forma estratégica","Tenho dificuldade de me posicionar como especialista em algo específico","Já baixei preço para não perder cliente mesmo sabendo que não deveria"],
+    ex:{title:"Agenda Estratégica",items:[{d:true,t:"Quantos atendimentos com qualidade por semana?"},{d:true,t:"Escreva quantos horários realmente estarão disponíveis"},{d:true,t:"Aprenda a não abrir agenda infinita"}]}
+  },
+  {
+    num:"10", tag:"Módulo 10 · Crescimento",
+    title:"Multiplicação de Clientes",
+    intro:"Chegar na agenda cheia não é sobre quantidade de posts. É sobre ativação estratégica — usar o que você já tem (clientes, relacionamentos, presença local) de forma intencional.",
+    destaque:"Sua próxima cliente provavelmente já conhece você. Ela só ainda não foi ativada.",
+    pontos:["Campanhas de ativação funcionam melhor quando têm prazo definido e benefício claro","Eventos no salão criam comunidade e geram indicações naturais","Clientes atuais satisfeitas são sua força de vendas mais poderosa","Semanas temáticas estratégicas lotam agenda em datas específicas do ano"],
+    diag:["Nunca criei uma campanha estruturada para lotar minha agenda","Minhas clientes atuais raramente me indicam espontaneamente","Não tenho uma estratégia para os períodos de agenda mais vazia","Já tive cliente que sumiu e nunca fiz nada para reativá-la"],
+    ex:{title:"Campanha de Indicação",items:[{n:1,t:"Qual será a ação de indicação"},{n:2,t:"Quanto tempo vai durar"},{n:3,t:"Como divulgar para suas clientes atuais"}],quote:'"Cliente que indicar uma amiga que realizar um procedimento ganha uma hidratação."'}
+  },
+  {
+    num:"11", tag:"Módulo 11 · Ética",
+    title:"Ética e Postura Profissional",
+    intro:"Técnica se aprende em meses. Reputação se constrói em anos — e pode ser destruída em dias. No mercado da beleza, onde tudo é boca a boca, sua postura ética é o seu ativo mais valioso.",
+    destaque:"Profissional premium não é só quem cobra mais. É quem se comporta de forma que justifica cobrar mais.",
+    pontos:["Fofoca sobre clientes ou colegas destrói reputações mais rápido do que qualquer erro técnico","Clientes difíceis são oportunidades de demonstrar maturidade profissional","Pontualidade, organização e comunicação clara são postura — não opcionais","Credibilidade é a soma de todas as promessas que você cumpriu"],
+    diag:["Já falei sobre clientes ou situações de atendimento de forma inadequada","Tenho dificuldade de estabelecer limites com clientes que ultrapassam meus horários","Às vezes fico sem resposta quando uma cliente reclama ou fica insatisfeita","Não tenho políticas claras de cancelamento, remarcação ou pagamento"],
+    ex:{title:"Reputação",items:[{n:1,t:"Que tipo de profissional você nunca quer ser conhecida como?"},{n:2,t:"Que tipo de profissional você quer que as pessoas indiquem com orgulho?"}]}
+  },
+  {
+    num:"12", tag:"Módulo 12 · Referência",
+    title:"A Profissional que Se Torna Referência",
+    intro:"Chegamos ao módulo final. Ele fecha onde tudo começou: em quem você decide ser. Referência não é um título que alguém te dá — é uma consequência de como você se comporta, consistentemente, ao longo do tempo.",
+    destaque:"O dia que você parar de tentar ser vista e começar a ser consistente, você vai se tornar referência.",
+    pontos:["Autoridade é percebida, não declarada — ela é construída com consistência visível","Clientes certas atraem clientes certas: quando você define para quem trabalha, o mercado te encontra","O ciclo da prosperidade: excelência → indicação → seleção → aumento de valor","Seu nome é sua marca — cada atendimento é um depósito ou um saque nessa reputação"],
+    diag:["Ainda não consigo definir claramente quem é minha cliente ideal","Sinto que meu trabalho não tem uma identidade visual ou verbal consistente","Não sei ao certo pelo que quero ser conhecida no mercado","Tenho clareza do que sou hoje, mas não de quem quero me tornar"],
+    ex:{title:"Sua Marca Pessoal",items:[{n:1,t:"Pelo que você quer ser conhecida?"},{n:2,t:"Qual transformação você entrega para suas clientes?"},{n:3,t:"Qual frase define seu trabalho?"}],quote:'"Eu não faço apenas cabelo. Eu devolvo autoestima."'}
+  },
+];
+
+const list = document.getElementById('modulesList');
+mods.forEach((m, idx) => {
+  const card = document.createElement('div');
+  card.className = 'mod-card';
+  card.style.transitionDelay = (idx * 55) + 'ms';
+
+  const diagHtml = m.diag.map(d => `
+    <div class="diag-item" onclick="this.classList.toggle('checked')">
+      <div class="diag-cb"></div>
+      <span class="diag-t">${d}</span>
+    </div>`).join('');
+
+  const pontosHtml = m.pontos.map(p => `
+    <li><span class="d">—</span><span>${p}</span></li>`).join('');
+
+  const exItems = m.ex.items.map(it => {
+    if (it.n) return `<div class="ex-item"><span class="mk">${it.n}.</span><span>${it.t}</span></div>`;
+    return `<div class="ex-item"><span class="mk">—</span><span>${it.t}</span></div>`;
+  }).join('');
+
+  card.innerHTML = `
+    <div class="mod-header">
+      <div class="mod-num">${m.num}</div>
+      <div class="mod-info">
+        <span class="mod-tag">${m.tag}</span>
+        <div class="mod-title">${m.title}</div>
+      </div>
+      <div class="mod-arrow">›</div>
+    </div>
+    <div class="mod-body">
+      <div class="mod-content">
+        <span class="content-label">Sobre este módulo</span>
+        <p class="content-intro">${m.intro}</p>
+        <div class="content-destaque"><p>${m.destaque}</p></div>
+        <span class="content-label" style="margin-top:18px;display:block;">O que você vai aprender</span>
+        <ul class="content-pontos">${pontosHtml}</ul>
+        <span class="content-label" style="margin-top:18px;display:block;">Diagnóstico — marque o que se identifica</span>
+        <div class="diag-wrap">
+          <div class="diag-title">Toque para marcar</div>
+          ${diagHtml}
+        </div>
+        <div class="ex-block">
+          <span class="ex-tag">✦ Exercício Prático</span>
+          <div class="ex-title">${m.ex.title}</div>
+          ${exItems}
+          ${m.ex.note ? `<div class="ex-note">${m.ex.note}</div>` : ''}
+          ${m.ex.quote ? `<span class="ex-quote">${m.ex.quote}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+
+  card.querySelector('.mod-header').addEventListener('click', () => card.classList.toggle('open'));
+  list.appendChild(card);
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }});
+}, { threshold: 0.06 });
+document.querySelectorAll('.mod-card').forEach(c => obs.observe(c));
+</script>
+</body>
+</html>
